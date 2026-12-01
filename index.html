@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before the Second — The Art of Measuring Time</title>
+  <meta name="description"
+    content="An interactive editorial journey through five thousand years of human timekeeping—from stone sundials and water clocks to celestial astrolabes and the 1656 pendulum." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+
+<body>
+  <!-- Custom Horological Cursor (pointer: fine only) -->
+  <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+  <div class="cursor-ring" data-cursor-ring aria-hidden="true">
+    <span class="cursor-label" data-cursor-label></span>
+  </div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" data-master-preloader aria-hidden="true">
+    <div class="preloader_curtain preloader_curtain--top"></div>
+    <div class="preloader_curtain preloader_curtain--bottom"></div>
+    <div class="preloader_inner">
+      <div class="preloader_dial">
+        <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="70" r="62" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"
+            vector-effect="non-scaling-stroke" />
+          <circle class="preloader_ring" cx="70" cy="70" r="62" transform="rotate(-90 70 70)" stroke="currentColor"
+            stroke-width="1" stroke-dasharray="389.56" stroke-dashoffset="389.56" vector-effect="non-scaling-stroke" />
+          <circle cx="70" cy="70" r="44" stroke="currentColor" stroke-opacity="0.1" stroke-width="1"
+            stroke-dasharray="2 6" vector-effect="non-scaling-stroke" />
+          <g stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+            <line x1="70" y1="8" x2="70" y2="16" />
+            <line x1="101" y1="16.3" x2="97" y2="23.2" />
+            <line x1="123.7" y1="39" x2="116.8" y2="43" />
+            <line x1="132" y1="70" x2="124" y2="70" />
+            <line x1="123.7" y1="101" x2="116.8" y2="97" />
+            <line x1="101" y1="123.7" x2="97" y2="116.8" />
+            <line x1="70" y1="132" x2="70" y2="124" />
+            <line x1="39" y1="123.7" x2="43" y2="116.8" />
+            <line x1="16.3" y1="101" x2="23.2" y2="97" />
+            <line x1="8" y1="70" x2="16" y2="70" />
+            <line x1="16.3" y1="39" x2="23.2" y2="43" />
+            <line x1="39" y1="16.3" x2="43" y2="23.2" />
+          </g>
+          <line class="preloader_hand" x1="70" y1="70" x2="70" y2="20" stroke="var(--accent-bronze)" stroke-width="1.25"
+            vector-effect="non-scaling-stroke" />
+          <circle cx="70" cy="70" r="2.5" fill="currentColor" />
+        </svg>
+      </div>
+      <div class="preloader_meta">
+        <span class="label-sm">BEFORE THE SECOND</span>
+        <span class="label-sm preloader_era" data-preloader-era>3000 BCE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adaptive Fixed Header -->
+  <header class="site-header theme_dark" data-site-header>
+    <div class="header_inner">
+      <a href="#hero" class="header_emblem" aria-label="Before the Second — Return to top" data-header-emblem>
+        <div class="emblem_ring" data-circle-text>
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="emblemCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+            </defs>
+            <text class="emblem_svg-text" fill="currentColor">
+              <textPath href="#emblemCirclePath" startOffset="0%">
+                BEFORE THE SECOND · HOROLOGY ARCHIVE ·
+              </textPath>
+            </text>
+          </svg>
+        </div>
+        <div class="emblem_core">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"
+              vector-effect="non-scaling-stroke" />
+            <path d="M20 3V37M3 20H37M8.5 8.5L31.5 31.5M31.5 8.5L8.5 31.5" stroke="currentColor" stroke-width="1"
+              stroke-opacity="0.55" vector-effect="non-scaling-stroke" />
+            <circle cx="20" cy="20" r="3.5" fill="currentColor" />
+          </svg>
+        </div>
+      </a>
+
+      <nav class="header_nav" aria-label="Chapters">
+        <a href="#shadow" class="nav-item" hover-nav-item>
+          <span class="nav-item_label">
+            <span class="nav-item_text">I. Shadow</span>
+            <span class="nav-item_text is-2" aria-hidden="true">I. Shadow</span>
+          </span>
+        </a>
+        <a href="#water" class="nav-item" hover-nav-item>
+          <span class="nav-item_label">
+            <span class="nav-item_text">II. Water</span>
+            <span class="nav-item_text is-2" aria-hidden="true">II. Water</span>
+          </span>
+        </a>
+        <a href="#sky" class="nav-item" hover-nav-item>
+          <span class="nav-item_label">
+            <span class="nav-item_text">III. Sky</span>
+            <span class="nav-item_text is-2" aria-hidden="true">III. Sky</span>
+          </span>
+        </a>
+        <a href="#tick" class="nav-item" hover-nav-item>
+          <span class="nav-item_label">
+            <span class="nav-item_text">IV. Tick</span>
+            <span class="nav-item_text is-2" aria-hidden="true">IV. Tick</span>
+          </span>
+        </a>
+      </nav>
+
+      <div class="header_actions">
+        <div class="live-clock" aria-label="Live local time">
+          <span class="live-clock_dot" aria-hidden="true"></span>
+          <span class="label-xs" data-live-clock>00:00:00</span>
+        </div>
+
+        <button type="button" class="btn btn--outline" data-magnetic-btn data-modal-cta-btn="colophon" hover-btn>
+          <span class="btn_inner" data-magnetic-inner>
+            <span class="btn_label">
+              <span class="btn_text">Colophon</span>
+              <span class="btn_text is-2" aria-hidden="true">Colophon</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="menu-toggle" data-modal-menu-btn="mob" aria-label="Open menu">
+          <span class="label-sm">Menu</span>
+          <span class="menu-toggle_dots" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Horological Vernier Progress Rail (data-s-bar) -->
+  <aside class="s-bar theme_dark" data-s-bar aria-label="Chronological scroll progress">
+    <div class="s-bar_label label-xs" data-s-bar-label>3000 BCE</div>
+    <div class="s-bar_track" data-s-bar-track>
+      <div class="s-bar_notches" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="s-bar_fill" data-s-bar-fill></div>
+      <div class="s-bar_thumb" data-s-bar-thumb></div>
+    </div>
+    <div class="s-bar_end label-xs">1656 CE</div>
+  </aside>
+
+  <!-- Main Story Container -->
+  <main id="smooth-content">
+
+    <!-- SECTION 1: HERO (dark photo overlay) -->
+    <section id="hero" class="section section--hero theme_dark" data-bg="dark" data-era="3000 BCE">
+      <div class="hero_media">
+        <div class="img-w" data-parallax="w">
+          <img src="/images/hero-sundial.avif"
+            alt="Monumental travertine limestone sundial courtyard casting a sharp noon shadow" class="img-p"
+            data-parallax="img" loading="eager" />
+          <div class="hero_grad-top"></div>
+          <div class="hero_grad-bottom"></div>
+        </div>
+        <canvas id="hero-motes" class="hero_canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="container-fluid hero_content">
+        <div class="hero_top-meta" data-reveal-first="line">
+          <span class="label-sm" data-reveal-first="meta">CHAPTER 00 · PROLOGUE</span>
+          <span class="label-sm" data-reveal-first="meta">SOLAR TO MECHANICAL · 3000 BCE — 1656 CE</span>
+        </div>
+
+        <div class="hero_center-grid">
+          <div class="hero_title-block">
+            <h1 class="display-xl" data-prevent-flicker data-reveal-first="headline">
+              Before <span class="serif-italic">the</span><br />Second
+            </h1>
+          </div>
+
+          <!-- Living Side-Video Loop Inset (like ERA's floating ambient reel) -->
+          <div class="hero_side-reel" data-reveal-first="reel">
+            <div class="side-reel_frame">
+              <div class="side-reel_top">
+                <span class="side-reel_rec"><span class="rec-dot"></span> REEL 01 · GNOMON STUDY</span>
+                <button type="button" class="side-reel_toggle label-xs" data-video-playpause="hero-reel"
+                  aria-label="Pause ambient study">PAUSE</button>
+              </div>
+              <div class="side-reel_canvas-wrap">
+                <canvas id="reel-sundial" class="side-reel_canvas" aria-label="Animated sundial shadow study"></canvas>
+              </div>
+              <div class="side-reel_foot">
+                <span class="label-xs">APPARENT SOLAR ARC</span>
+                <span class="label-xs" data-reel-angle>42.4° N</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero_bottom-row">
+          <p class="lead-copy hero_sub" data-prevent-flicker data-reveal-first="copy">
+            Long before quartz vibrated or gears clicked, humanity read time from lengthening shadows, falling water,
+            and the slow wheel of the night sky.
+          </p>
+          <a href="#manifesto" class="scroll-cue" data-magnetic-btn aria-label="Scroll to manifesto">
+            <span class="scroll-cue_inner" data-magnetic-inner>
+              <span class="label-xs">SCROLL TO BEGIN</span>
+              <svg width="16" height="28" viewBox="0 0 16 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="8" y1="0" x2="8" y2="25" stroke="currentColor" stroke-width="1"
+                  vector-effect="non-scaling-stroke" />
+                <path d="M2 20L8 26L14 20" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PINNED MANIFESTO WITH SCRUBBED WORD REVEALS (light) -->
+    <section id="manifesto" class="section section--manifesto theme_light" data-bg="light" data-pin="manifesto"
+      data-era="3000 BCE">
+      <div class="container-fluid manifesto_inner">
+        <div class="manifesto_arc-wrap" aria-hidden="true">
+          <svg class="manifesto_arc-svg" viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="450" x2="960" y2="450" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"
+              vector-effect="non-scaling-stroke" />
+            <path class="manifesto_arc-path" data-scrub-reveal="arc" d="M 80 450 A 420 420 0 0 1 920 450"
+              stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <circle class="manifesto_sun-dot" data-scrub-reveal="sun" cx="80" cy="450" r="6"
+              fill="var(--accent-bronze)" />
+            <line class="manifesto_shadow-line" data-scrub-reveal="shadow" x1="500" y1="450" x2="220" y2="450"
+              stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+
+        <div class="manifesto_beats">
+          <div class="manifesto_beat is-active" data-manifesto-beat="0">
+            <span class="label-sm">01 · CONTINUOUS TIME</span>
+            <h2 class="display-lg" data-scrub-words>
+              Before the second existed, time was not counted — it was watched.
+            </h2>
+          </div>
+
+          <div class="manifesto_beat" data-manifesto-beat="1">
+            <span class="label-sm">02 · LIVING RHYTHM</span>
+            <h2 class="display-lg" data-scrub-words>
+              Hours stretched across summer afternoons and shrank into winter nights.
+            </h2>
+          </div>
+
+          <div class="manifesto_beat" data-manifesto-beat="2">
+            <span class="label-sm">03 · THE FRACTURE</span>
+            <h2 class="display-lg" data-scrub-words>
+              Until an escapement carved eternity into equal mechanical ticks.
+            </h2>
+          </div>
+        </div>
+
+        <div class="manifesto_progress label-xs">
+          <span data-manifesto-index>01</span> / 03
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CHAPTER I — THE SHADOW: SUNDIALS (light) -->
+    <section id="shadow" class="section section--shadow theme_light" data-bg="light" data-era="3000 BCE">
+      <!-- Ambient Sunbeam Caustic Canvas on Side -->
+      <canvas id="shadow-caustics" class="chapter_ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="container-fluid">
+        <div class="chapter-header">
+          <div class="chapter-header_left">
+            <span class="label-sm">CHAPTER I · 3000 BCE</span>
+            <h2 class="display-lg" data-prevent-flicker data-scroll-reveal="headline">
+              The Architecture <span class="serif-italic">of</span> Shadow
+            </h2>
+          </div>
+          <p class="body-copy chapter-header_desc" data-prevent-flicker data-scroll-reveal="copy">
+            The earliest clocks had no moving parts. A single upright stone—a gnomon—turned the sun’s arc across the sky
+            into a silent, sweeping blade of shadow.
+          </p>
+        </div>
+
+        <div class="grid-12 shadow_layout">
+          <div class="col-span-5 shadow_photo-col">
+            <div class="framed-card hover-img-card" data-line-draw data-cursor-text="STUDY">
+              <div class="img-w shadow_img-w" data-parallax="w">
+                <img src="/images/sundial-detail.avif"
+                  alt="Carved travertine stone sundial surface with inlaid bronze meridian lines"
+                  class="img-p hover-img" data-parallax="img" />
+              </div>
+              <div class="card_decor" aria-hidden="true">
+                <span class="decor_line decor_t"></span>
+                <span class="decor_line decor_r"></span>
+                <span class="decor_line decor_b"></span>
+                <span class="decor_line decor_l"></span>
+              </div>
+            </div>
+            <p class="caption label-xs">FIG 1.1 — TRAVERTINE &amp; BRONZE MERIDIAN PLATE, EST. 1500 BCE</p>
+          </div>
+
+          <div class="col-span-7 shadow_diagram-col">
+            <div class="diagram-stage" data-arc-stage>
+              <div class="diagram-stage_header">
+                <span class="label-xs">INTERACTIVE DIAGRAM · INSPECT THE PINS</span>
+                <span class="label-xs" data-solar-readout>SOLAR NOON · 12:00</span>
+              </div>
+
+              <div class="sundial-svg-wrap" data-arc>
+                <svg class="sundial-svg" viewBox="0 0 600 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 60 340 A 240 240 0 0 1 540 340" stroke="currentColor" stroke-opacity="0.22"
+                    stroke-width="1" vector-effect="non-scaling-stroke" />
+                  <path d="M 110 340 A 190 190 0 0 1 490 340" stroke="currentColor" stroke-opacity="0.14"
+                    stroke-width="1" stroke-dasharray="4 6" vector-effect="non-scaling-stroke" />
+                  <line x1="40" y1="340" x2="560" y2="340" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="300" y1="340" x2="300" y2="95" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="300" y1="340" x2="145" y2="165" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="300" y1="340" x2="455" y2="165" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="300" y1="340" x2="90" y2="255" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="300" y1="340" x2="510" y2="255" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <polygon points="300,340 300,190 355,340" fill="currentColor" fill-opacity="0.06"
+                    stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+                  <line class="sundial_shadow-needle" data-arc-needle x1="300" y1="340" x2="170" y2="150"
+                    stroke="var(--accent-bronze)" stroke-width="2" vector-effect="non-scaling-stroke" />
+                  <circle cx="300" cy="340" r="4" fill="currentColor" />
+                </svg>
+
+                <button type="button" class="hotspot" style="left: 50%; top: 53%;" hover-pin="gnomon"
+                  aria-label="Gnomon details">
+                  <span class="hotspot_pulse"></span>
+                  <span class="hotspot_dot"></span>
+                  <span class="hotspot_tag label-xs">01 · GNOMON</span>
+                </button>
+
+                <button type="button" class="hotspot" style="left: 24%; top: 41%;" hover-pin="solstice"
+                  aria-label="Solstice arc details">
+                  <span class="hotspot_pulse"></span>
+                  <span class="hotspot_dot"></span>
+                  <span class="hotspot_tag label-xs">02 · SOLSTICE ARC</span>
+                </button>
+
+                <button type="button" class="hotspot" style="left: 50%; top: 24%;" hover-pin="meridian"
+                  aria-label="Noon meridian details">
+                  <span class="hotspot_pulse"></span>
+                  <span class="hotspot_dot"></span>
+                  <span class="hotspot_tag label-xs">03 · MERIDIAN</span>
+                </button>
+              </div>
+
+              <!-- Dedicated Floating Tip Tray -->
+              <div class="diagram-tips">
+                <div class="floating-tip" floating-tip="gnomon" role="region" aria-live="polite">
+                  <div class="floating-tip_inner">
+                    <span class="label-xs">01 · THE GNOMON</span>
+                    <h3 class="h4">Aligned to the Pole</h3>
+                    <p class="p-sm">Tilted to match the local latitude, the triangular blade casts a shadow whose
+                      direction ignores the changing seasons—tracking true solar time year-round.</p>
+                  </div>
+                </div>
+
+                <div class="floating-tip" floating-tip="solstice" role="region" aria-live="polite">
+                  <div class="floating-tip_inner">
+                    <span class="label-xs">02 · SOLSTICE ARC</span>
+                    <h3 class="h4">Seasonal Hours</h3>
+                    <p class="p-sm">Ancient Mediterranean cities divided daylight into 12 "temporal hours." In summer,
+                      each hour lasted ~75 modern minutes; in winter, barely 45.</p>
+                  </div>
+                </div>
+
+                <div class="floating-tip" floating-tip="meridian" role="region" aria-live="polite">
+                  <div class="floating-tip_inner">
+                    <span class="label-xs">03 · NOON MERIDIAN</span>
+                    <h3 class="h4">True Local Noon</h3>
+                    <p class="p-sm">When the shadow vanishes onto the central north–south line, the sun sits at its
+                      zenith. Every town kept its own noon until railways demanded standard time.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CHAPTER II — THE FLOW: WATER CLOCKS (dark, horizontal scroll with artifact plates) -->
+    <section id="water" class="section section--water theme_dark" data-bg="dark" data-era="1400 BCE">
+      <div class="water_pin-wrapper" data-scroll-horizontal>
+        <div class="water_track" data-horizontal-track>
+          <!-- Panel 0: Intro + Main Clepsydra + Live Droplet Side Reel -->
+          <article class="water_panel water_panel--intro">
+            <div class="water_intro-grid">
+              <div class="water_intro-copy">
+                <span class="label-sm">CHAPTER II · 1400 BCE — 1088 CE</span>
+                <h2 class="display-lg" data-prevent-flicker data-scroll-reveal="headline">
+                  When Night Fell,<br />
+                  Time <span class="serif-italic">Flowed</span>
+                </h2>
+                <p class="body-copy">
+                  A sundial goes blind after sunset and under clouds. To measure the dark hours, ancient engineers
+                  turned to water—calibrating stone vessels so every falling drop marked a breath of the night.
+                </p>
+
+                <!-- Small Kinetic Water-Droplet Study on the Side -->
+                <div class="water_side-study">
+                  <canvas id="reel-water" class="water_side-canvas" aria-hidden="true"></canvas>
+                  <div class="water_side-meta">
+                    <span class="label-xs">CALIBRATED FLOW · 1 DROP / 1.8S</span>
+                    <span class="label-xs">CONSTANT HEAD PRESSURE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="water_intro-media">
+                <div class="framed-card hover-img-card" data-line-draw>
+                  <div class="img-w">
+                    <img src="/images/water-clock.avif" class="hover-img"
+                      alt="Ancient alabaster and bronze Clepsydra water clock on dark obsidian" />
+                  </div>
+                  <div class="card_decor" aria-hidden="true">
+                    <span class="decor_line decor_t"></span><span class="decor_line decor_r"></span><span
+                      class="decor_line decor_b"></span><span class="decor_line decor_l"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel 1: Karnak Egypt -->
+          <article class="water_panel water_panel--card">
+            <div class="water_card hover-img-card" data-line-draw data-tilt-card data-cursor-text="INSPECT">
+              <div class="water_card-top">
+                <span class="label-xs">01 · KARNAK, EGYPT · 1400 BCE</span>
+                <span class="label-xs">OUTFLOW CLEPSYDRA</span>
+              </div>
+              <div class="water_card-photo">
+                <img src="/images/water-karnak.avif" class="hover-img"
+                  alt="Ancient Egyptian carved alabaster Karnak outflow water clock" />
+                <svg class="water_card-badge-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <path d="M18 16 H62 L52 64 H28 Z" stroke="currentColor" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="23" y1="36" x2="57" y2="36" stroke="var(--accent-bronze)" stroke-width="1.5"
+                    vector-effect="non-scaling-stroke" />
+                </svg>
+              </div>
+              <div class="water_card-body">
+                <h3 class="h3">The Sloped Alabaster Bowl</h3>
+                <p class="p-sm">Carved with inward-sloping 70° walls so dropping water pressure wouldn’t slow the pace
+                  of the final night hours.</p>
+              </div>
+              <div class="card_decor" aria-hidden="true">
+                <span class="decor_line decor_t"></span><span class="decor_line decor_r"></span><span
+                  class="decor_line decor_b"></span><span class="decor_line decor_l"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel 2: Alexandria -->
+          <article class="water_panel water_panel--card">
+            <div class="water_card hover-img-card" data-line-draw data-tilt-card data-cursor-text="INSPECT">
+              <div class="water_card-top">
+                <span class="label-xs">02 · ALEXANDRIA · 270 BCE</span>
+                <span class="label-xs">CTESIBIUS INFLOW CLOCK</span>
+              </div>
+              <div class="water_card-photo">
+                <img src="/images/water-alexandria.avif" class="hover-img"
+                  alt="Alexandrian bronze inflow water clock with toothed gears and float rod" />
+                <svg class="water_card-badge-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <rect x="20" y="20" width="40" height="44" stroke="currentColor" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <circle cx="40" cy="44" r="7" stroke="var(--accent-bronze)" stroke-width="1.5"
+                    vector-effect="non-scaling-stroke" />
+                </svg>
+              </div>
+              <div class="water_card-body">
+                <h3 class="h3">Feedback &amp; the Rising Float</h3>
+                <p class="p-sm">Ctesibius added an overflow regulator to keep pressure steady, lifting a cork float that
+                  drove toothed gears and a rotating dial.</p>
+              </div>
+              <div class="card_decor" aria-hidden="true">
+                <span class="decor_line decor_t"></span><span class="decor_line decor_r"></span><span
+                  class="decor_line decor_b"></span><span class="decor_line decor_l"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Panel 3: Song China -->
+          <article class="water_panel water_panel--card">
+            <div class="water_card hover-img-card" data-line-draw data-tilt-card data-cursor-text="INSPECT">
+              <div class="water_card-top">
+                <span class="label-xs">03 · KAIFENG, CHINA · 1088 CE</span>
+                <span class="label-xs">SU SONG'S COSMIC TOWER</span>
+              </div>
+              <div class="water_card-photo">
+                <img src="/images/water-susong.avif" class="hover-img"
+                  alt="Song dynasty bronze waterwheel escapement scoop bucket mechanism" />
+                <svg class="water_card-badge-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <circle cx="40" cy="40" r="22" stroke="currentColor" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <rect x="35" y="12" width="10" height="7" stroke="var(--accent-bronze)" stroke-width="1.5"
+                    vector-effect="non-scaling-stroke" />
+                </svg>
+              </div>
+              <div class="water_card-body">
+                <h3 class="h3">The Water-Driven Escapement</h3>
+                <p class="p-sm">A 12-meter tower powered by scoop buckets that tipped only when full—an early bridge
+                  between fluid flow and mechanical regulation.</p>
+              </div>
+              <div class="card_decor" aria-hidden="true">
+                <span class="decor_line decor_t"></span><span class="decor_line decor_r"></span><span
+                  class="decor_line decor_b"></span><span class="decor_line decor_l"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHAPTER III — THE SKY: ASTROLABES (dark) -->
+    <section id="sky" class="section section--sky theme_dark" data-bg="dark" data-era="200 BCE">
+      <div class="container-fluid">
+        <div class="chapter-header">
+          <div class="chapter-header_left">
+            <span class="label-sm">CHAPTER III · 200 BCE</span>
+            <h2 class="display-lg" data-prevent-flicker data-scroll-reveal="headline">
+              A Pocket Universe <span class="serif-italic">in Brass</span>
+            </h2>
+          </div>
+          <p class="body-copy chapter-header_desc" data-prevent-flicker data-scroll-reveal="copy">
+            Astronomers flattened the celestial sphere onto etched brass discs. By rotating the star-map over a local
+            horizon plate, the astrolabe told time from altitude alone.
+          </p>
+        </div>
+
+        <div class="grid-12 sky_layout">
+          <div class="col-span-6 sky_visual-col">
+            <div class="astrolabe-stage" data-line-draw>
+              <img src="/images/astrolabe-dark.avif"
+                alt="Hand-engraved brass celestial astrolabe resting on matte black obsidian" class="astrolabe_photo" />
+              <svg class="astrolabe_overlay" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <g data-slow-scroll="ring-outer">
+                  <circle cx="250" cy="250" r="225" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"
+                    stroke-dasharray="2 8" vector-effect="non-scaling-stroke" />
+                  <circle cx="250" cy="250" r="205" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                </g>
+                <g data-slow-scroll="ring-mid">
+                  <circle cx="250" cy="215" r="135" stroke="var(--accent-bronze)" stroke-opacity="0.78" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="250" y1="50" x2="250" y2="450" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="50" y1="250" x2="450" y2="250" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                </g>
+                <g data-slow-scroll="ring-inner">
+                  <circle cx="250" cy="250" r="70" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"
+                    vector-effect="non-scaling-stroke" />
+                  <line x1="120" y1="380" x2="380" y2="120" stroke="currentColor" stroke-width="1.2"
+                    vector-effect="non-scaling-stroke" />
+                </g>
+              </svg>
+              <div class="astrolabe_star-tag label-xs">VEGA · ALT 48°12'</div>
+            </div>
+          </div>
+
+          <div class="col-span-6 sky_tabs-col">
+            <div class="tabs-module" data-tabs>
+              <div class="tabs_nav" role="tablist" aria-label="Astrolabe components">
+                <div class="tabs_hilight" data-tab-hilight aria-hidden="true"></div>
+                <button type="button" class="tab_btn is-active" role="tab" aria-selected="true"
+                  data-tab-trigger="horizon" hover-tab>
+                  01 · Horizon
+                </button>
+                <button type="button" class="tab_btn" role="tab" aria-selected="false" data-tab-trigger="ecliptic"
+                  hover-tab>
+                  02 · Ecliptic
+                </button>
+                <button type="button" class="tab_btn" role="tab" aria-selected="false" data-tab-trigger="zenith"
+                  hover-tab>
+                  03 · Zenith
+                </button>
+              </div>
+
+              <div class="tabs_panels">
+                <div class="tab_panel is-active" data-tab-content="horizon">
+                  <span class="label-xs">THE TYMPAN · LOCAL LATITUDE PLATE</span>
+                  <h3 class="h2">Anchored to Where You Stand</h3>
+                  <p class="body-copy">
+                    Each brass plate (tympan) is engraved for one specific city’s latitude. Concentric arcs trace
+                    altitude circles above the horizon, turning a universal sky chart into a local instrument.
+                  </p>
+                  <div class="tab_spec-row">
+                    <div><span class="label-xs">PROJECTION</span><strong>Stereographic</strong></div>
+                    <div><span class="label-xs">ACCURACY</span><strong>± 2 Minutes</strong></div>
+                  </div>
+                </div>
+
+                <div class="tab_panel" data-tab-content="ecliptic">
+                  <span class="label-xs">THE RETE · ROTATING STAR MAP</span>
+                  <h3 class="h2">The Sun’s Annual Path</h3>
+                  <p class="body-copy">
+                    Cut away in delicate brass filigree so the horizon plate remains visible beneath it, the rete
+                    carries pointer-tips for bright guide stars like Vega and Aldebaran alongside the off-center zodiac
+                    ring.
+                  </p>
+                  <div class="tab_spec-row">
+                    <div><span class="label-xs">STARS MAPPED</span><strong>20–40 Fixed Stars</strong></div>
+                    <div><span class="label-xs">ROTATION</span><strong>360° Sidereal Day</strong></div>
+                  </div>
+                </div>
+
+                <div class="tab_panel" data-tab-content="zenith">
+                  <span class="label-xs">THE ALIDADE · SIGHTING RULE</span>
+                  <h3 class="h2">Measuring Height, Not Hours</h3>
+                  <p class="body-copy">
+                    Hanging the astrolabe by its thumb ring, you sight a star through two pinhole vanes on the back.
+                    Matching that measured altitude to the front plate immediately reveals the hour of night.
+                  </p>
+                  <div class="tab_spec-row">
+                    <div><span class="label-xs">METHOD</span><strong>Angular Altitude</strong></div>
+                    <div><span class="label-xs">USE</span><strong>Night Navigation &amp; Time</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL-BLEED INTERLUDE: PISA CATHEDRAL PENDULUM (dark) -->
+    <section id="interlude" class="section section--interlude theme_dark" data-bg="dark" data-era="1582 CE">
+      <div class="interlude_media">
+        <div class="img-w" data-parallax="w">
+          <img src="/images/cathedral-pendulum.avif"
+            alt="Sunlit historic limestone cathedral interior with diagonal sunbeams and suspended bronze pendulum"
+            class="img-p" data-parallax="img" />
+          <div class="interlude_scrim"></div>
+        </div>
+      </div>
+      <div class="container-fluid interlude_content">
+        <span class="label-sm">INTERLUDE · PISA CATHEDRAL · 1582</span>
+        <h2 class="display-lg interlude_quote" data-prevent-flicker data-scroll-reveal="headline">
+          A nineteen-year-old watched a bronze lamp swing—and timed it against his <span class="serif-italic">own
+            pulse.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CHAPTER IV — THE TICK: MECHANICAL ESCAPEMENT (brand bronze) -->
+    <section id="tick" class="section section--tick theme_brand" data-bg="brand" data-era="1656 CE">
+      <!-- Live Swinging Pendulum Side Layer -->
+      <div class="tick_pendulum-side" aria-hidden="true">
+        <svg viewBox="0 0 120 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="pendulum-arm">
+            <line x1="60" y1="0" x2="60" y2="355" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"
+              vector-effect="non-scaling-stroke" />
+            <circle cx="60" cy="370" r="18" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"
+              vector-effect="non-scaling-stroke" />
+            <circle cx="60" cy="370" r="4" fill="currentColor" fill-opacity="0.6" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container-fluid">
+        <div class="chapter-header">
+          <div class="chapter-header_left">
+            <span class="label-sm">CHAPTER IV · 1280 — 1656 CE</span>
+            <h2 class="display-lg" data-prevent-flicker data-scroll-reveal="headline">
+              The Invention <span class="serif-italic">of the</span> Tick
+            </h2>
+          </div>
+          <p class="body-copy chapter-header_desc" data-prevent-flicker data-scroll-reveal="copy">
+            Everything changed when metal learned to hesitate. An escapement catches a falling weight and releases it
+            one tooth at a time—converting continuous gravity into a heartbeat.
+          </p>
+        </div>
+
+        <div class="grid-12 tick_layout">
+          <div class="col-span-6 tick_media-col">
+            <div class="framed-card hover-img-card" data-line-draw data-cursor-text="MACRO">
+              <div class="img-w tick_img-w" data-parallax="w">
+                <div class="tick_plate-stack img-p" data-parallax="img">
+                  <img src="/images/tick-verge-foliot.avif"
+                    alt="Medieval iron and brass Verge and Foliot clock escapement"
+                    class="tick_plate is-active hover-img" data-tick-plate="0" />
+                  <img src="/images/cathedral-pendulum.avif"
+                    alt="Sunlit cathedral bronze chandelier pendulum swinging in Pisa" class="tick_plate hover-img"
+                    data-tick-plate="1" />
+                  <img src="/images/escapement-bronze.avif"
+                    alt="Precision brass mechanical clock escapement and balance wheel" class="tick_plate hover-img"
+                    data-tick-plate="2" />
+                  <img src="/images/tick-uniform-hours.avif"
+                    alt="Minimalist antique brass and enamel regulator clock dial" class="tick_plate hover-img"
+                    data-tick-plate="3" />
+                </div>
+              </div>
+              <div class="card_decor" aria-hidden="true">
+                <span class="decor_line decor_t"></span>
+                <span class="decor_line decor_r"></span>
+                <span class="decor_line decor_b"></span>
+                <span class="decor_line decor_l"></span>
+              </div>
+            </div>
+            <p class="caption label-xs" data-tick-caption>FIG 4.1 — VERGE &amp; FOLIOT ESCAPEMENT, C. 1280</p>
+          </div>
+
+          <div class="col-span-6 tick_accordion-col">
+            <div class="accordion-list" data-accordion-group>
+              <div class="accordion-card is-open" data-accordion-card data-tick-index="0"
+                data-tick-label="FIG 4.1 — VERGE &amp; FOLIOT ESCAPEMENT, C. 1280">
+                <button type="button" class="accordion_trigger" aria-expanded="true">
+                  <span class="accordion_num label-xs">01</span>
+                  <span class="accordion_title h4">1280 · The Verge &amp; Foliot</span>
+                  <span class="accordion_plus" aria-hidden="true"></span>
+                </button>
+                <div class="accordion_body">
+                  <div class="accordion_body-inner">
+                    <p class="p-sm">
+                      Europe’s first tower clocks dropped a stone weight onto a saw-toothed crown wheel. Two tiny metal
+                      paddles ("verge") caught and kicked a weighted crossbar ("foliot") back and forth—drifting by 15
+                      minutes a day, yet freeing towns from the clouds.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card" data-accordion-card data-tick-index="1"
+                data-tick-label="FIG 4.2 — PISA CATHEDRAL LAMP, 1582">
+                <button type="button" class="accordion_trigger" aria-expanded="false">
+                  <span class="accordion_num label-xs">02</span>
+                  <span class="accordion_title h4">1582 · Galileo’s Lamp</span>
+                  <span class="accordion_plus" aria-hidden="true"></span>
+                </button>
+                <div class="accordion_body">
+                  <div class="accordion_body-inner">
+                    <p class="p-sm">
+                      Watching a bronze chandelier swing in Pisa Cathedral, a 19-year-old Galileo timed it against his
+                      own pulse—discovering that a pendulum’s period depends on its length, not the width of its swing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card" data-accordion-card data-tick-index="2"
+                data-tick-label="FIG 4.3 — HUYGENS PENDULUM REGULATOR, 1656">
+                <button type="button" class="accordion_trigger" aria-expanded="false">
+                  <span class="accordion_num label-xs">03</span>
+                  <span class="accordion_title h4">1656 · Huygens’ Pendulum</span>
+                  <span class="accordion_plus" aria-hidden="true"></span>
+                </button>
+                <div class="accordion_body">
+                  <div class="accordion_body-inner">
+                    <p class="p-sm">
+                      Christiaan Huygens paired Galileo’s pendulum with a precision clockwork escapement, slashing daily
+                      error from 15 minutes down to under 15 seconds. For the first time in history, the "second" became
+                      a visible, audible reality.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-card" data-accordion-card data-tick-index="3"
+                data-tick-label="FIG 4.4 — UNIFORM MECHANICAL DIAL, POST-1656">
+                <button type="button" class="accordion_trigger" aria-expanded="false">
+                  <span class="accordion_num label-xs">04</span>
+                  <span class="accordion_title h4">The Death of Seasonal Hours</span>
+                  <span class="accordion_plus" aria-hidden="true"></span>
+                </button>
+                <div class="accordion_body">
+                  <div class="accordion_body-inner">
+                    <p class="p-sm">
+                      Once clocks ticked uniformly regardless of season, human life decoupled from sunrise and sunset.
+                      Time stopped being a curved reflection of the sky—and became a straight, grid-locked line.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: EPILOGUE — CURTAIN ABOVE FOOTER (light) -->
+    <section id="epilogue" class="section section--epilogue theme_light" data-bg="light" data-era="1656 CE">
+      <canvas id="epilogue-liquid" class="epilogue_liquid-canvas" aria-hidden="true"></canvas>
+      <div class="container-fluid epilogue_inner">
+        <span class="label-sm">EPILOGUE · THE INVENTION OF NOW</span>
+        <h2 class="display-lg epilogue_quote" data-scrub-words>
+          We traded the drift of shadows for the precision of a pulse—and never looked back at the sun.
+        </h2>
+      </div>
+
+      <div class="marquee-band" data-marquee-css aria-label="Historical timekeeping milestones">
+        <div class="marquee_track">
+          <span>3000 BCE SUNDIAL</span><span class="marquee_dot">·</span>
+          <span>1400 BCE CLEPSYDRA</span><span class="marquee_dot">·</span>
+          <span>200 BCE ASTROLABE</span><span class="marquee_dot">·</span>
+          <span>1088 CE COSMIC TOWER</span><span class="marquee_dot">·</span>
+          <span>1656 CE PENDULUM</span><span class="marquee_dot">·</span>
+          <span>1967 CE ATOMIC SECOND</span><span class="marquee_dot">·</span>
+        </div>
+        <div class="marquee_track" aria-hidden="true">
+          <span>3000 BCE SUNDIAL</span><span class="marquee_dot">·</span>
+          <span>1400 BCE CLEPSYDRA</span><span class="marquee_dot">·</span>
+          <span>200 BCE ASTROLABE</span><span class="marquee_dot">·</span>
+          <span>1088 CE COSMIC TOWER</span><span class="marquee_dot">·</span>
+          <span>1656 CE PENDULUM</span><span class="marquee_dot">·</span>
+          <span>1967 CE ATOMIC SECOND</span><span class="marquee_dot">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CURTAIN REVEAL FOOTER (dark) -->
+    <footer class="section section--footer theme_dark" data-bg="dark" data-footer-clip>
+      <div class="container-fluid footer_inner">
+        <div class="footer_top">
+          <a href="#hero" class="btn btn--circle" data-magnetic-btn hover-btn>
+            <span class="btn_inner" data-magnetic-inner>
+              <span class="label-xs">TO TOP</span>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 10L12 2L22 10" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="footer_center">
+          <div class="footer_emblem" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"
+                vector-effect="non-scaling-stroke" />
+              <path d="M40 6V74M6 40H74M16 16L64 64M64 16L16 64" stroke="currentColor" stroke-opacity="0.4"
+                stroke-width="1" vector-effect="non-scaling-stroke" />
+              <circle cx="40" cy="40" r="5" fill="currentColor" />
+            </svg>
+          </div>
+          <h2 class="display-lg footer_title">Before <span class="serif-italic">the</span> Second</h2>
+          <p class="p-sm footer_sub">An interactive editorial exploration of pre-industrial horology.</p>
+        </div>
+
+        <div class="footer_bottom">
+          <div class="label-xs">© 2026 BEFORE THE SECOND ARCHIVE</div>
+          <div class="footer_links">
+            <a href="#shadow" class="nav-item" hover-nav-item>
+              <span class="nav-item_label"><span class="nav-item_text">Shadow</span><span
+                  class="nav-item_text is-2">Shadow</span></span>
+            </a>
+            <a href="#water" class="nav-item" hover-nav-item>
+              <span class="nav-item_label"><span class="nav-item_text">Water</span><span
+                  class="nav-item_text is-2">Water</span></span>
+            </a>
+            <a href="#sky" class="nav-item" hover-nav-item>
+              <span class="nav-item_label"><span class="nav-item_text">Sky</span><span
+                  class="nav-item_text is-2">Sky</span></span>
+            </a>
+            <a href="#tick" class="nav-item" hover-nav-item>
+              <span class="nav-item_label"><span class="nav-item_text">Tick</span><span
+                  class="nav-item_text is-2">Tick</span></span>
+            </a>
+            <button type="button" class="nav-item" data-modal-cta-btn="colophon" hover-nav-item>
+              <span class="nav-item_label"><span class="nav-item_text">Colophon</span><span
+                  class="nav-item_text is-2">Colophon</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Colophon Modal Drawer -->
+  <div class="modal" data-modal-cta="colophon" role="dialog" aria-modal="true" aria-labelledby="colophon-title" hidden>
+    <div class="modal_backdrop" data-modal-close></div>
+    <div class="modal_panel theme_brand" data-modal-container data-lenis-scroll>
+      <div class="modal_head">
+        <span class="label-xs" data-part="a">ARCHIVE COLOPHON</span>
+        <button type="button" class="modal_close" data-modal-close aria-label="Close colophon">✕</button>
+      </div>
+      <div class="modal_content">
+        <h2 id="colophon-title" class="display-lg" data-part="h">Notes &amp; <span class="serif-italic">Sources</span>
+        </h2>
+        <div class="modal_list" data-part="ctn">
+          <div class="modal_item">
+            <span class="label-xs">3000 BCE · SUNDIALS</span>
+            <p class="p-sm">Shadow-clock geometries referenced from New Kingdom Egyptian obelisks and Greek
+              hemispherical <em>hemicyclium</em> dials.</p>
+          </div>
+          <div class="modal_item">
+            <span class="label-xs">1400 BCE — 1088 CE · CLEPSYDRA</span>
+            <p class="p-sm">Includes the Karnak alabaster vessel (Amenhotep III), Ctesibius’s constant-head inflow
+              mechanism, and Su Song’s Kaifeng astronomical clock tower.</p>
+          </div>
+          <div class="modal_item">
+            <span class="label-xs">200 BCE · ASTROLABE</span>
+            <p class="p-sm">Stereographic projection principles attributed to Hipparchus and refined into portable brass
+              planispheric instruments across the Islamic Golden Age.</p>
+          </div>
+          <div class="modal_item">
+            <span class="label-xs">1656 CE · THE PENDULUM</span>
+            <p class="p-sm">Christiaan Huygens’ <em>Horologium</em> (1658), uniting Galileo’s isochronism observations
+              with verge escapement clockwork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Modal -->
+  <div class="modal modal--menu" data-modal-menu="mob" role="dialog" aria-modal="true" aria-label="Navigation menu"
+    hidden>
+    <div class="modal_backdrop" data-modal-close></div>
+    <div class="modal_menu-panel theme_dark" data-modal-container>
+      <div class="modal_head">
+        <span class="label-xs" data-part="a">CHAPTERS</span>
+        <button type="button" class="modal_close" data-modal-close aria-label="Close menu">✕</button>
+      </div>
+      <nav class="modal_menu-links" data-part="ctn">
+        <a href="#hero" class="h2" data-modal-close>00 · Prologue</a>
+        <a href="#shadow" class="h2" data-modal-close>01 · Shadow</a>
+        <a href="#water" class="h2" data-modal-close>02 · Water</a>
+        <a href="#sky" class="h2" data-modal-close>03 · Sky</a>
+        <a href="#tick" class="h2" data-modal-close>04 · Tick</a>
+        <button type="button" class="h2 modal_colophon-btn" data-modal-close data-modal-cta-btn="colophon">05 ·
+          Colophon</button>
+      </nav>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
